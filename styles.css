@@ -1,0 +1,152 @@
+/* Artly website. The look comes from the app: its daytime sky and hills, the pencil buddy's yellow,
+   the lesson ink, and the saturated panels of the App Store screenshots. */
+:root {
+  --sky-top: #bcdaf8;
+  --sky-low: #e9f3fd;
+  --paper: #ffffff;
+  --ink: #23233a;
+  --ink-soft: #4c4c63;
+  --pencil: #f6c12f;
+  --orange: #f0700f;
+  --hill: #cfe6c4;
+  --indigo: #4f4fcf;
+  --green: #157f43;
+  --pink: #d32863;
+  --blue: #1668c7;
+  --measure: 34rem;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, canvas:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 5; }
+
+h1, h2 { font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; margin: 0; }
+
+/* Sky: the top of every page */
+.sky { position: relative; overflow: hidden; background: linear-gradient(var(--sky-top), var(--sky-low)); }
+.sun { position: absolute; width: 10rem; top: 4.25rem; right: 3%; opacity: 0.9; animation: turn 80s linear infinite; }
+.cloud { position: absolute; width: 12rem; opacity: 0.95; }
+.cloud-a { top: 7rem; left: -4rem; animation: drift 70s linear infinite alternate; }
+.cloud-b { top: 15rem; right: 12%; width: 8rem; animation: drift 90s linear infinite alternate-reverse; }
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes drift { to { translate: 9rem 0; } }
+.hills { display: block; width: 100%; height: 7rem; margin-top: -1rem; position: relative; }
+
+.site-header { position: relative; padding: 1.25rem 0; }
+.site-header .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.wordmark { font-size: 1.9rem; font-weight: 800; text-decoration: none; letter-spacing: -0.02em; }
+.site-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 1rem; }
+.site-nav a { text-decoration: none; font-weight: 700; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--orange); }
+
+/* Hero */
+.hero { position: relative; text-align: center; padding: 2.5rem 0 3.5rem; }
+.hero h1 { font-size: clamp(2.75rem, 8vw, 6rem); line-height: 0.98; max-width: 13ch; margin: 0 auto; }
+.lede { max-width: 36rem; margin: 1.5rem auto 2.5rem; font-size: 1.25rem; color: var(--ink-soft); }
+.availability { display: inline-block; margin: 2rem 0 0; padding: 0.7rem 1.4rem; background: var(--ink); color: var(--paper); border-radius: 999px; font-weight: 700; }
+
+/* The lesson: two panes, like the app's split screen */
+.lesson { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; max-width: 58rem; margin: 0 auto; padding: 0.75rem; background: var(--ink); border-radius: 2.25rem; text-align: left; box-shadow: 0 2.5rem 4rem -2rem rgba(35, 35, 58, 0.55); }
+.pane { background: #f1f2f7; border-radius: 1.6rem; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+.step-head { display: flex; align-items: center; gap: 0.75rem; min-height: 3.1rem; }
+.step-head strong { display: block; font-size: 1.2rem; line-height: 1.2; }
+.step-count { display: block; font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; }
+.badge { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--orange); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; }
+.paper { background: var(--paper); border-radius: 1.2rem; overflow: hidden; }
+.paper svg, .paper canvas { display: block; width: 100%; aspect-ratio: 400 / 380; }
+.paper canvas { touch-action: none; cursor: crosshair; }
+.ink, .live { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.live { stroke: var(--orange); }
+.thin { stroke-width: 4.5; }
+
+.controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.controls button { font: inherit; font-weight: 700; font-size: 1rem; padding: 0.55rem 1rem; border-radius: 999px; border: 0; background: var(--paper); color: var(--ink); cursor: pointer; }
+.controls button:hover:not(:disabled) { background: #e3e6f0; }
+.controls button:disabled { opacity: 0.4; cursor: default; }
+.controls .primary { margin-left: auto; background: var(--orange); color: #fff; }
+.controls .primary:hover:not(:disabled) { background: #d76008; }
+.controls .swatch { width: 2.3rem; height: 2.3rem; padding: 0; background: var(--c); border: 3px solid #f1f2f7; box-shadow: 0 0 0 2px transparent; }
+.controls .swatch:hover:not(:disabled) { background: var(--c); }
+.controls .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+#clear { margin-left: auto; }
+
+/* Intro and support: plain bands on white */
+.intro, .support { padding: 4.5rem 0; }
+.intro h2, .support h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.05; margin-bottom: 1rem; }
+.intro p, .support p { max-width: var(--measure); margin: 0 0 1rem; }
+.intro { text-align: center; }
+.intro p { margin-inline: auto; font-size: 1.25rem; color: var(--ink-soft); }
+.support a:hover { color: var(--orange); }
+
+/* Feature bands: one colour each, the iPad running off the bottom edge */
+.feature { color: #fff; overflow: hidden; }
+.feature.indigo { background: var(--indigo); }
+.feature.green { background: var(--green); }
+.feature.pink { background: var(--pink); }
+.feature.blue { background: var(--blue); }
+.feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.feature .words { padding: 5rem 0; }
+.feature h2 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1; margin-bottom: 1.5rem; }
+.feature p, .feature ul { max-width: 30rem; margin: 0 0 1rem; font-size: 1.2rem; }
+.feature ul { padding-left: 1.2rem; }
+.feature li { margin-bottom: 0.35rem; }
+.device { align-self: end; margin-top: 4rem; margin-bottom: -9rem; padding: 0.7rem; background: var(--ink); border-radius: 2rem; rotate: 3deg; box-shadow: 0 2rem 3rem -1rem rgba(0, 0, 0, 0.4); }
+.device img { display: block; width: 100%; height: auto; border-radius: 1.4rem; }
+.feature.flip .words { order: 2; }
+.feature.flip .device { rotate: -3deg; }
+
+/* Legal pages */
+.doc { padding: 1rem 0 5rem; }
+.doc .wrap { max-width: 46rem; }
+.doc .sheet { background: var(--paper); border-radius: 2rem; padding: 3rem; box-shadow: 0 2rem 4rem -2.5rem rgba(35, 35, 58, 0.45); }
+.doc h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; margin-bottom: 0.75rem; }
+.doc .dated { color: var(--ink-soft); margin: 0 0 2rem; }
+.doc h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; margin: 2.5rem 0 0.6rem; }
+.doc p, .doc ul { margin: 0 0 1rem; }
+.doc ul { padding-left: 1.2rem; }
+.doc li { margin-bottom: 0.4rem; }
+.doc a:hover { color: var(--orange); }
+.doc .short { background: #fff4d6; border-radius: 1.25rem; padding: 1.25rem 1.5rem; }
+.doc .short p:last-child { margin-bottom: 0; }
+body.legal { background: linear-gradient(var(--sky-top), var(--sky-low) 40rem); }
+
+/* Footer */
+.site-footer { background: var(--hill); padding: 2.5rem 0 3rem; font-size: 1rem; }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.site-footer nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.site-footer p { margin: 0; }
+.site-footer a { font-weight: 600; }
+
+@media (max-width: 52rem) {
+  .sun { width: 6rem; top: 4.5rem; right: -1rem; }
+  .cloud-a { display: none; }
+  .site-nav { gap: 1rem; font-size: 0.95rem; }
+  .lesson { grid-template-columns: 1fr; border-radius: 1.75rem; }
+  .feature .wrap { grid-template-columns: 1fr; gap: 0; }
+  .feature .words { padding: 3.5rem 0 0; }
+  .feature.flip .words { order: 0; }
+  .device { margin-top: 2.5rem; max-width: 24rem; justify-self: center; }
+  .doc .sheet { padding: 1.75rem 1.25rem; border-radius: 1.5rem; }
+  .intro, .support { padding: 3.5rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sun, .cloud { animation: none; }
+}

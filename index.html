@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artly: How to Draw for Kids</title>
+  <meta name="description" content="Artly is an iPad app that teaches children to draw. A cartoon pencil draws each line slowly, a voice reads the step aloud, and your child draws it too.">
+  <link rel="canonical" href="https://artly.karmaacademy.com.au/">
+  <meta property="og:title" content="Artly: How to Draw for Kids">
+  <meta property="og:description" content="Step by step drawing lessons for children, on iPad.">
+  <meta property="og:image" content="https://artly.karmaacademy.com.au/images/share.jpg">
+  <meta property="og:url" content="https://artly.karmaacademy.com.au/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="sky">
+    <svg class="sun" viewBox="0 0 200 200" aria-hidden="true">
+      <g stroke="#ffd25e" stroke-width="10" stroke-linecap="round">
+        <path d="M100 12v26M100 162v26M12 100h26M162 100h26M38 38l18 18M144 144l18 18M38 162l18-18M144 56l18-18"/>
+      </g>
+      <circle cx="100" cy="100" r="44" fill="#ffd25e"/>
+    </svg>
+    <svg class="cloud cloud-a" viewBox="0 0 200 80" aria-hidden="true"><path fill="#fff" d="M30 80a30 30 0 0 1 6-59 44 44 0 0 1 84-6 34 34 0 0 1 50 65z"/></svg>
+    <svg class="cloud cloud-b" viewBox="0 0 200 80" aria-hidden="true"><path fill="#fff" d="M30 80a30 30 0 0 1 6-59 44 44 0 0 1 84-6 34 34 0 0 1 50 65z"/></svg>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="./" aria-current="page">Artly</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#grown-ups">For grown-ups</a>
+          <a href="#support">Support</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <h1>Learn to draw, one line at a time</h1>
+          <p class="lede">Artly is an iPad app for children. A pencil draws each step slowly, a voice reads it aloud, and your child draws the same line. Try a lesson here.</p>
+
+          <div class="lesson">
+            <div class="pane">
+              <div class="step-head">
+                <span class="badge" id="step-number">5</span>
+                <div>
+                  <span class="step-count" id="step-count">Step 5 of 5</span>
+                  <strong id="step-say" aria-live="polite">Give it long whiskers</strong>
+                </div>
+              </div>
+              <div class="paper">
+                <svg viewBox="0 0 400 380" role="img" aria-label="A cat's face, drawn one step at a time">
+                  <g id="done">
+                    <path class="ink" d="M200 110c62 0 104 44 104 104s-42 104-104 104S96 274 96 214s42-104 104-104z"/>
+                    <path class="ink" d="M116 152L106 56l76 58M284 152l10-96-76 58"/>
+                    <path class="ink" d="M164 186c9 0 12 10 12 18s-3 18-12 18-12-10-12-18 3-18 12-18zM236 186c9 0 12 10 12 18s-3 18-12 18-12-10-12-18 3-18 12-18z"/>
+                    <path class="ink thin" d="M190 240h20l-10 12zM200 252c0 16-22 20-28 6M200 252c0 16 22 20 28 6"/>
+                    <path class="ink thin" d="M150 244l-78-14M150 256l-82 4M150 268l-76 24M250 244l78-14M250 256l82 4M250 268l76 24"/>
+                  </g>
+                  <path id="live" class="live"/>
+                  <g id="pencil" style="display:none">
+                    <path d="M0 0l-4-10h8z" fill="#3a3a4a"/>
+                    <path d="M-4-10h8l5-16H-9z" fill="#f2d2a2"/>
+                    <rect x="-9" y="-136" width="18" height="110" fill="#f6c12f"/>
+                    <rect x="-3" y="-136" width="6" height="110" fill="#ffd95c"/>
+                    <rect x="-9" y="-148" width="18" height="12" fill="#b9bcc6"/>
+                    <rect x="-9" y="-166" width="18" height="18" rx="5" fill="#f58aa6"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="controls">
+                <button type="button" id="back">Back</button>
+                <button type="button" id="again">Watch again</button>
+                <button type="button" id="next" class="primary">Next step</button>
+              </div>
+            </div>
+
+            <div class="pane">
+              <div class="step-head">
+                <div>
+                  <span class="step-count">Your turn</span>
+                  <strong>Draw over the faint lines</strong>
+                </div>
+              </div>
+              <div class="paper">
+                <canvas id="pad" aria-label="Your drawing area. Draw with a finger, a pencil or a mouse."></canvas>
+              </div>
+              <div class="controls">
+                <button type="button" class="swatch" data-color="#23233a" aria-pressed="true" aria-label="Black" style="--c:#23233a"></button>
+                <button type="button" class="swatch" data-color="#f0700f" aria-pressed="false" aria-label="Orange" style="--c:#f0700f"></button>
+                <button type="button" class="swatch" data-color="#1c8df0" aria-pressed="false" aria-label="Blue" style="--c:#1c8df0"></button>
+                <button type="button" class="swatch" data-color="#1fa85a" aria-pressed="false" aria-label="Green" style="--c:#1fa85a"></button>
+                <button type="button" id="clear">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="availability">Coming soon to the App Store for iPad</p>
+        </div>
+      </section>
+    </main>
+
+    <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#cfe6c4" d="M0 70c240-60 480-60 720 0s480 60 720 0v90H0z"/>
+      <path fill="#fff" d="M0 120c300-50 560-40 800 0s440 30 640-10v50H0z"/>
+    </svg>
+  </div>
+
+  <section class="intro">
+    <div class="wrap">
+      <h2>360 drawings across three levels</h2>
+      <p>Beginner, Medium and Hard each have 20 lessons, and every lesson comes in six kinds of drawing. Beginner drawings use simple shapes. Medium adds a little shading. Hard drawings are shaded and textured.</p>
+    </div>
+  </section>
+
+  <section class="feature indigo">
+    <div class="wrap">
+      <div class="words">
+        <h2>Pick what you love to draw</h2>
+        <p>A child who loves rockets and a child who loves crabs both get something to draw. Each lesson offers Living Creatures, Space, Ocean, Sky, Land and Military.</p>
+        <p>They choose where to draw as well: on the iPad with an Apple Pencil or a finger, or on real paper with the iPad propped up beside them.</p>
+      </div>
+      <div class="device"><img src="images/picker.jpg" width="1032" height="1376" loading="lazy" alt="Choosing what to draw from six kinds of drawing"></div>
+    </div>
+  </section>
+
+  <section class="feature green flip">
+    <div class="wrap">
+      <div class="words">
+        <h2>Then color it in</h2>
+        <p>Paint by numbers, color one part at a time with a guide, or pick any colors and shades.</p>
+        <p>Children who want more can trace the lines first, draw the picture again without them, and later try it from memory.</p>
+      </div>
+      <div class="device"><img src="images/paint.jpg" width="1032" height="1376" loading="lazy" alt="Painting a cat by numbers"></div>
+    </div>
+  </section>
+
+  <section class="feature pink">
+    <div class="wrap">
+      <div class="words">
+        <h2>Prizes for drawing</h2>
+        <p>Each finished lesson earns 10 points toward a daily goal. Mystery boxes hold hats, glasses and capes for Scribbles, the pencil buddy.</p>
+        <p>There are stickers to earn, sticker scenes to build, a new drawing every day and a blank page for anything at all.</p>
+      </div>
+      <div class="device"><img src="images/box.jpg" width="1032" height="1376" loading="lazy" alt="A mystery box opens with a beret for the pencil buddy"></div>
+    </div>
+  </section>
+
+  <section class="feature blue flip" id="grown-ups">
+    <div class="wrap">
+      <div class="words">
+        <h2>For grown-ups</h2>
+        <p>Artly has no ads and no in-app purchases. It has no accounts, and we collect nothing about your child.</p>
+        <ul>
+          <li>Set a daily time limit for the iPad.</li>
+          <li>See the lessons finished and pictures drawn each week.</li>
+          <li>Print a lesson's picture to color on paper, away from the screen.</li>
+          <li>Give each child their own profile.</li>
+          <li>Sync progress between your iPads through your own iCloud.</li>
+        </ul>
+        <p>The grown-ups area sits behind a multiplication question. The <a href="privacy.html">privacy policy</a> has the detail.</p>
+      </div>
+      <div class="device"><img src="images/parents.jpg" width="1032" height="1376" loading="lazy" alt="The grown-ups summary of lessons and pictures this week"></div>
+    </div>
+  </section>
+
+  <section class="support" id="support">
+    <div class="wrap">
+      <h2>Support</h2>
+      <p>Something not working, or a drawing you would like us to add? Email <a class="email" data-u="troppus" data-d="ua.moc.yfamrak">support at karmafy dot com dot au</a> and tell us which iPad you use. We read every message.</p>
+      <p>To change the time limit, turn off the reading voice or sound effects, or remove a child's profile, tap the grown-ups button at the top of Artly's home screen.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Karma Academy</p>
+      <nav aria-label="Footer">
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+        <a class="email" data-u="troppus" data-d="ua.moc.yfamrak">support at karmafy dot com dot au</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="demo.js"></script>
+  <script src="email.js"></script>
+</body>
+</html>
